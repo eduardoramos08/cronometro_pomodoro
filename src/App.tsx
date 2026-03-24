@@ -7,7 +7,8 @@ import { Menu } from './components/Menu'
 import { CountDown } from './components/CountDown'
 import { DefaultInput } from './components/DefaultInput'
 import { Cycles } from './components/Cycles'
-import {Button} from './components/DefaultButton'
+import {DefaultButton} from './components/DefaultButton'
+import { CirclePlay, CircleStop } from 'lucide-react'
 
 export function App() {
   return (
@@ -44,10 +45,11 @@ export function App() {
             <Cycles/>
           </div>
           
-          <Container>
-            <Button/>
-          </Container>
-
+          <div className="formRow"> 
+            <DefaultButton icon = {<CirclePlay/>} color='green'/>
+            <DefaultButton icon = {<CircleStop/>}color='red'/>
+          </div>
+          
           <div></div>
         </form>
       </Container>
