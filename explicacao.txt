@@ -1,0 +1,15 @@
+//**& - intersection type o que o componente aceita:
+// Propriedades obrigatorias (id e labelText)
+// TODAS as propriedades padrao de um elemento <input> nativo do HTML 
+// Aceita por causa do REact.Component <'input'> */
+
+/** ... -> Spread Operator (Espalhamento, Rest Parameters)
+ * Qual é o papel de ...
+ * No argumento ele funciona como rest, informa ao react "Pegue todas as propriedades  que sobraram"
+ * (que nao sao id, type ou labelText) e coloque dentro de um objeto de rest
+ * no elemento <input> ele funciona como spread = pega todas as propriedades que estao dentro do objeto rest e as "Espalha " como atributos individuais no input
+ * 
+ */
+
+ rem = 16px
+ 1 rem = 16px
