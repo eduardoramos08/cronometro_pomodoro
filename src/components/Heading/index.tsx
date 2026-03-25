@@ -6,10 +6,10 @@ type HeadingProps = {
 
 export function Heading({ children }: HeadingProps) {
     return (
-        <h1 className={styles.container}>
+        <div className={styles.heading}>
             <h1 className={styles.content}>
                 {children}
             </h1>
-        </h1>
+        </div>
     )
 }

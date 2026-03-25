@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './styles/theme.css'
 import './styles/global.css'
 import { Heading } from './components/Heading'
@@ -5,14 +6,28 @@ import { Container } from './components/Components'
 import { Logo } from './components/Logo'
 import { Menu } from './components/Menu'
 import { CountDown } from './components/CountDown'
-import { DefaultInput } from './components/DefaultInput'
 import { Cycles } from './components/Cycles'
-import {DefaultButton} from './components/DefaultButton'
+import { DefaultButton } from './components/DefaultButton'
 import { CirclePlay, CircleStop } from 'lucide-react'
+import { Footer } from './components/Footer'
 
 export function App() {
+  const [numero, setNumero] = useState(0);
+
+  function handleClick() {
+    setNumero(prevState => prevState + 1);
+  }
+
   return (
     <>
+      <Heading>
+        Número: <span id='numero'>{numero}</span>
+      </Heading>
+
+      <button onClick={handleClick}>
+        Aumentar Número
+      </button>
+
       <Container>
         <Logo/>
       </Container>
@@ -24,21 +39,16 @@ export function App() {
       <Container>
         <CountDown/>
       </Container>
-
+      
       <Container>
-        <form className="form" action=''>
+        <form className="form">
           <div>
-            <label htmlFor="">Task</label>
-            <input id="" type="text" 
-            placeholder='Digite Algo'/>
+            <label>Task</label>
+            <input type="text" placeholder="Digite Algo"/>
           </div>
-          
-        
 
-          <div>
-            <div className='formRow'>
+          <div className='formRow'>
             linha verde
-            </div>
           </div>
 
           <div className='formRow'>
@@ -46,20 +56,14 @@ export function App() {
           </div>
           
           <div className="formRow"> 
-            <DefaultButton icon = {<CirclePlay/>} color='green'/>
-            <DefaultButton icon = {<CircleStop/>}color='red'/>
+            <DefaultButton icon={<CirclePlay/>} color='green'/>
+            <DefaultButton icon={<CircleStop/>} color='red'/>
           </div>
-          
-          <div></div>
         </form>
       </Container>
 
       <Container>
-        <Heading>Logo</Heading>
-      </Container>
-
-      <Container>
-        <Heading>Menu</Heading>
+        <Footer/>
       </Container>
     </>
   )
