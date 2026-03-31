@@ -10,6 +10,7 @@ import { Cycles } from './components/Cycles'
 import { DefaultButton } from './components/DefaultButton'
 import { CirclePlay, CircleStop } from 'lucide-react'
 import { Footer } from './components/Footer'
+import { DefaultInput } from './components/DefaultInput'
 
 export function App() {
   const [numero, setNumero] = useState(0);
@@ -39,13 +40,19 @@ export function App() {
       <Container>
         <CountDown/>
       </Container>
+
+      <Container>
+        <form className='form' action="">
+          <div className='formRow'>
+            <DefaultInput id='meuInput' type='text' labelText={numero.toString()} placeholder=''/>
+            
+          </div>
+        </form>
+      </Container>
       
       <Container>
         <form className="form">
-          <div>
-            <label>Task</label>
-            <input type="text" placeholder="Digite Algo"/>
-          </div>
+          
 
           <div className='formRow'>
             linha verde

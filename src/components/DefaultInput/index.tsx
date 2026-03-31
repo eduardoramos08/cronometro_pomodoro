@@ -10,7 +10,7 @@ type DefaultInputProps = {
 export function DefaultInput({ 
   id, 
   type = "text", 
-  labelText = "task",
+  labelText = "Task ",
   placeholder = "Digite algo",
   ...rest
 }: DefaultInputProps) {
