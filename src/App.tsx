@@ -11,6 +11,7 @@ import { DefaultButton } from './components/DefaultButton'
 import { CirclePlay, CircleStop } from 'lucide-react'
 import { Footer } from './components/Footer'
 import { DefaultInput } from './components/DefaultInput'
+import { MainTemplates } from './components/MainTemplates'
 
 export function App() {
   const [numero, setNumero] = useState(0);
@@ -21,6 +22,10 @@ export function App() {
 
   return (
     <>
+      <Heading>
+        <MainTemplates/>
+      </Heading>
+
       <Heading>
         Número: <span id='numero'>{numero}</span>
       </Heading>

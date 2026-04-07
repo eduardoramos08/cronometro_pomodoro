@@ -1,42 +1,56 @@
-import { HistoryIcon, HouseIcon, SettingsIcon, SunIcon } from 'lucide-react'
+import { HistoryIcon, HouseIcon, MoonIcon, SettingsIcon, SunIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import styles from './styles.module.css'
 
 type avaliableThemes = 'dark' | 'light';
 
 export function Menu() {
-  const [theme, setTheme] = useState<avaliableThemes>('light');
+  const [theme, setTheme] = useState<avaliableThemes>(() => {
+    const storageTheme = localStorage.getItem('theme') as avaliableThemes;
+    return storageTheme || 'dark';
+  });
 
   function handleThemeChange(
     event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ) {
     event.preventDefault();
-    setTheme(prevTheme =>{
-      const nextTheme = prevTheme === 'dark' ? 'light' : 'dark';
-      return nextTheme;
-    });
+    setTheme(prevTheme => 
+      prevTheme === 'dark' ? 'light' : 'dark'
+    );
   }
 
   useEffect(() => {
-      document.documentElement.setAttribute('data-theme', theme);
-    return () => {
-      console.log('O componente esta atualizado', Date.now());
-    }
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
   }, [theme]);
 
   return (
-    <div className={styles.menu}>
-      <h1>{theme}</h1>
-
-      <a className={styles.menuLink} href="#">
-        <HistoryIcon />
+    <nav className={styles.menu}>
+      
+      <a 
+        className={styles.menuLink} 
+        href="#" 
+        aria-label='Ir para home'
+        title='Ir para home'
+      >
+        <HouseIcon/>
       </a>
 
-      <a className={styles.menuLink} href="#">
-        <HouseIcon />
+      <a 
+        className={styles.menuLink} 
+        href="#" 
+        aria-label='Ir para historico'
+        title='Ir para historico'
+      >
+        <HistoryIcon/>
       </a>
 
-      <a className={styles.menuLink} href="#">
+      <a 
+        className={styles.menuLink} 
+        href="#"
+        aria-label='Configurações'
+        title='Configurações'
+      >
         <SettingsIcon />
       </a>
 
@@ -47,8 +61,9 @@ export function Menu() {
         title="Mudar tema"
         onClick={handleThemeChange}
       >
-        <SunIcon />
+        {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
       </a>
-    </div>
+
+    </nav>
   )
 }
